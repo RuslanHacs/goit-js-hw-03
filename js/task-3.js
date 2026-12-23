@@ -1,24 +1,42 @@
 'use strict';
 /*
-    Завдання-3.
-Функція checkForSpam очікує один параметр message — рядок повідомлення.
- Слова в рядку можуть бути в довільному регістрі,
- наприклад SPAM або sAlE.
-Доповни функцію так:
+ Задача 3. Фільтрація масиву чисел
 
-Якщо в message знайдено заборонене слово spam або sale,
-функція повертає логічне значення true.
-Якщо заборонених слів немає, функція повертає логічне значення false.
+Виконуй це завдання у файлі task-3.js
 
- */
-function checkForSpam(message) {
-  const lowermessage = message.toLowerCase();
-  return lowermessage.includes('sale') || lowermessage.includes('spam');
+
+Оголоси функцію filterArray, яка очікує два параметри:
+
+numbers — масив чисел
+value — порогове значення
+Функція повертає новий масив, що містить лише ті числа з numbers, які більші за value.
+
+
+
+Усередині функції:
+
+Створи порожній масив, у який будеш додавати підходящі числа.
+Використай цикл для ітерації кожного елемента масиву numbers.
+Використай умовний оператор if усередині циклу для перевірки кожного елемента
+ і додавання до свого масиву.
+Поверни свій новий масив з підходящими числами як результат.
+
+
+Візьми код нижче і встав після оголошення своєї функції для перевірки 
+коректності її роботи. У консоль будуть виведені результати її роботи.*/
+
+function filterArray(numbers, value) {
+  const filterNumbers = [];
+  for (let i = 0; i < numbers.length; i += 1) {
+    if (numbers[i] > value) {
+      filterNumbers.push(numbers[i]);
+    }
+  }
+  return filterNumbers;
 }
-console.log(checkForSpam('Latest technology news')); // false
-console.log(checkForSpam('JavaScript weekly newsletter')); // false
-console.log(checkForSpam('Get best sale offers now!')); // true
-console.log(checkForSpam('Amazing SalE, only tonight!')); // true
-console.log(checkForSpam('Trust me, this is not a spam message')); // true
-console.log(checkForSpam('Get rid of sPaM emails. Our book in on sale!')); // true
-console.log(checkForSpam('[SPAM] How to earn fast money?')); // true
+
+console.log(filterArray([1, 2, 3, 4, 5], 3)); // [4, 5]
+console.log(filterArray([1, 2, 3, 4, 5], 4)); // [5]
+console.log(filterArray([1, 2, 3, 4, 5], 5)); // []
+console.log(filterArray([12, 24, 8, 41, 76], 38)); // [41, 76]
+console.log(filterArray([12, 24, 8, 41, 76], 20)); // [24, 41, 76]
