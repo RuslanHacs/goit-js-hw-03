@@ -26,6 +26,10 @@ maxLength — максимальна довжина результату
 
 function makeArray(firstArray, secondArray, maxLength) {
   const newArray = firstArray.concat(secondArray);
+  //check length new array
+  if (newArray.length <= maxLength) {
+    return newArray;
+  }
   //create empty array
   const maxLengthArray = [];
   for (let i = 0; i < newArray.length; i += 1) {
